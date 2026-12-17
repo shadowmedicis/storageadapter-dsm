@@ -1,0 +1,9 @@
+build/
+.DS_Store
+*.pyc
+__pycache__/
+.secrets
+spksrc/
+
+# original manufacturer logo files (third-party trademarks); the app ships the converted copies in ui/images/vendors
+icons card manufacturer/

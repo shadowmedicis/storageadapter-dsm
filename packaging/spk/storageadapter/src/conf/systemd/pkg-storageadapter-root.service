@@ -1,0 +1,50 @@
+# Storage Adapter for DSM: root helper.
+# DSM copies this unit to /usr/local/lib/systemd/system when the package is installed and removes
+# it with the package, but never starts or enables a third-party unit. The administrator creates once
+# a DSM Task Scheduler task (user root, event Boot-up) with the line shown in Settings › Root access,
+# the same as UPS Insight's: it checks a root-only copy of the program against the fingerprint below,
+# then runs `sta root`, which enables this unit at boot and starts it.
+# Undo: delete the task, then systemctl disable --now pkg-storageadapter-root.service
+#
+# What it runs: `sta helper`, which answers the package's monitor on a local socket with only
+#  - fixed read-only queries of the card vendors' tools (storcli, perccli, ssacli, arcconf, cli64:
+#    show/info/status commands, never a set/delete/flash command),
+#  - storage-driver and PCIe error lines of the kernel log, the PCIe config space of the cards,
+#  - the install of a vendor tool, after the administrator accepted the vendor's licence in the
+#    interface; a download must match a SHA-256 built into the program.
+# Why root and not a user with capabilities: the vendor tools open root-only device nodes and refuse
+# to run as another user, and DSM's systemd (219) has no AmbientCapabilities. The unit keeps uid 0
+# but drops what the helper never needs (loading modules, reboot, ptrace, clock, network admin,
+# audit...) and forbids gaining privileges again (NoNewPrivileges).
+# The program under /var/packages belongs to the package account. So that this account cannot get
+# root by replacing it, the unit copies it to a root-only folder and runs the copy only if it matches
+# this fingerprint, written at build time from the packaged binary. This file is owned by root.
+# The helper exits when the package's program changes (upgrade) and systemd starts the new one,
+# checked against the fingerprint this file holds then. It is not PartOf the package: upgrades do
+# not stop it for good, and it ends by itself when the package is removed.
+# sta-sha256: (filled in when the package is built)
+[Unit]
+Description=Storage Adapter for DSM: root helper (read-only queries of the storage card tools)
+ConditionPathExists=/var/packages/storageadapter/target/bin/sta
+After=local-fs.target
+
+[Service]
+Type=simple
+# no start limit (systemd 219 on DSM 7.2 knows only this spelling)
+StartLimitInterval=0
+RuntimeDirectory=storageadapter-root
+RuntimeDirectoryMode=0700
+UMask=0022
+ExecStartPre=/bin/sh -ec 'u=/usr/local/lib/systemd/system/pkg-storageadapter-root.service; d=/run/storageadapter-root; want=$$(grep -m1 "^# sta-sha256: " $$u | cut -d" " -f3); [ $${#want} -eq 64 ] || { echo "no fingerprint in $$u" >&2; exit 1; }; cp /var/packages/storageadapter/target/bin/sta $$d/sta.new; chown root:root $$d/sta.new; chmod 0700 $$d/sta.new; got=$$(sha256sum $$d/sta.new | cut -c1-64); if [ "$$got" != "$$want" ]; then rm -f $$d/sta.new; echo "program fingerprint $$got does not match $$want: not started" >&2; exit 1; fi; mv -f $$d/sta.new $$d/sta'
+ExecStart=/run/storageadapter-root/sta helper
+Nice=5
+Restart=always
+RestartSec=10
+TimeoutStopSec=15
+# SYS_ADMIN, SYS_RAWIO: controller ioctls and the 4 KB config space; MKNOD, CHOWN, FOWNER: the
+# vendor tools create their device nodes; SYSLOG: /dev/kmsg; DAC_*: root-only files.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_SYS_RAWIO CAP_MKNOD CAP_CHOWN CAP_FOWNER CAP_FSETID CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_SYSLOG CAP_IPC_LOCK CAP_SYS_NICE CAP_SYS_RESOURCE CAP_KILL
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,257 @@
+{
+ "revision": "2026.12.16",
+ "about": "Known firmware of SAS HBA and RAID cards. Detection only. 'confirmed': the version was checked against the vendor's own release notes or download page for this model; unconfirmed versions are shown but never notified. 'frozen': the branch gets no more releases. Cards of Dell, HPE, Lenovo, Fujitsu... built on a Broadcom chip are only compared with an entry of their vendor's own line ('vendor').",
+ "models": [
+  {
+   "chip": "SAS3008",
+   "chipMatch": true,
+   "branch": "P16",
+   "frozen": true,
+   "boards": [
+    "SAS 9300-8i",
+    "SAS 9300-8e",
+    "SAS 9300-4i",
+    "SAS 9300-4i4e",
+    "SAS 9300-16i",
+    "SAS 9300-16e"
+   ],
+   "url": "https://www.broadcom.com/support/download-search?pg=Storage+Adapters,+Controllers,+and+ICs&pf=SAS/SATA/NVMe+Host+Bus+Adapters&pn=SAS+9300-8i+Host+Bus+Adapter",
+   "firmware": {
+    "latest": "16.00.12.00",
+    "confirmed": true,
+    "fixesSataResets": true,
+    "notes": {
+     "enu": "Last release of the P16 branch. Earlier P16 builds are reported (TrueNAS, Unraid communities) to reset the controller with SATA hard drives under load.",
+     "fre": "Dernière version de la branche P16. Les versions P16 antérieures sont signalées (communautés TrueNAS et Unraid) pour réinitialiser le contrôleur avec des disques durs SATA sous charge."
+    }
+   },
+   "bios": {
+    "latest": "08.37.00.00",
+    "confirmed": true
+   },
+   "vendor": "Broadcom"
+  },
+  {
+   "chip": "SAS3224",
+   "chipMatch": true,
+   "branch": "P16",
+   "frozen": true,
+   "boards": [
+    "SAS 9305-16i",
+    "SAS 9305-24i",
+    "SAS 9305-16e"
+   ],
+   "url": "https://www.broadcom.com/support/download-search?pg=Storage+Adapters,+Controllers,+and+ICs&pf=SAS/SATA/NVMe+Host+Bus+Adapters",
+   "firmware": {
+    "latest": "16.00.12.00",
+    "confirmed": false,
+    "notes": {
+     "enu": "P16 branch, as the 9300 series. To be confirmed for this model.",
+     "fre": "Branche P16, comme la série 9300. À confirmer pour ce modèle."
+    }
+   },
+   "bios": {
+    "latest": "08.37.00.00",
+    "confirmed": false
+   },
+   "vendor": "Broadcom"
+  },
+  {
+   "chip": "SAS2308",
+   "chipMatch": true,
+   "branch": "P20",
+   "frozen": true,
+   "boards": [
+    "SAS 9207-8i",
+    "SAS 9207-8e",
+    "SAS 9207-4i4e",
+    "SAS 9217-8i",
+    "SAS 9217-4i4e"
+   ],
+   "url": "https://www.broadcom.com/support/download-search?pg=Legacy+Products&pf=Legacy+Host+Bus+Adapters",
+   "firmware": {
+    "latest": "20.00.07.00",
+    "confirmed": true,
+    "notes": {
+     "enu": "Last release of the P20 branch. 20.00.00.00 to 20.00.04.00 had known data issues; 20.00.07.00 is the one to use.",
+     "fre": "Dernière version de la branche P20. Les versions 20.00.00.00 à 20.00.04.00 avaient des défauts connus ; 20.00.07.00 est celle à utiliser."
+    }
+   },
+   "bios": {
+    "latest": "07.39.02.00",
+    "confirmed": true
+   },
+   "vendor": "Broadcom"
+  },
+  {
+   "chip": "SAS2008",
+   "chipMatch": true,
+   "branch": "P20",
+   "frozen": true,
+   "boards": [
+    "SAS 9211-8i",
+    "SAS 9211-4i",
+    "SAS 9210-8i",
+    "SAS 9201-8i",
+    "SAS 9200-8e"
+   ],
+   "url": "https://www.broadcom.com/support/download-search?pg=Legacy+Products&pf=Legacy+Host+Bus+Adapters",
+   "firmware": {
+    "latest": "20.00.07.00",
+    "confirmed": true,
+    "notes": {
+     "enu": "Last release of the P20 branch. 20.00.00.00 to 20.00.04.00 had known data issues; 20.00.07.00 is the one to use.",
+     "fre": "Dernière version de la branche P20. Les versions 20.00.00.00 à 20.00.04.00 avaient des défauts connus ; 20.00.07.00 est celle à utiliser."
+    }
+   },
+   "bios": {
+    "latest": "07.39.02.00",
+    "confirmed": true
+   },
+   "vendor": "Broadcom"
+  },
+  {
+   "vendor": "Broadcom",
+   "chip": "SAS3816",
+   "branch": "P37",
+   "boards": [
+    "HBA 9500-8i",
+    "HBA 9500-16i"
+   ],
+   "match": [
+    "9500-8i",
+    "9500-16i"
+   ],
+   "drivers": [
+    "mpt3sas"
+   ],
+   "url": "https://www.broadcom.com/support/download-search?pg=Storage+Adapters,+Controllers,+and+ICs&pf=SAS/SATA/NVMe+Host+Bus+Adapters",
+   "firmware": {
+    "latest": "37.00.00.00",
+    "confirmed": false,
+    "notes": {
+     "enu": "SAS3.5 Phase 37 (30 January 2026). Seen on a reseller or community page, not yet on the vendor's own: check the vendor's site before updating.",
+     "fre": "SAS3.5 Phase 37 (30 janvier 2026). Relevée sur une page de revendeur ou de communauté, pas encore chez le constructeur : vérifiez sur son site avant de mettre à jour."
+    }
+   }
+  },
+  {
+   "vendor": "Broadcom",
+   "chip": "SAS3108",
+   "branch": "MR 6.14",
+   "boards": [
+    "MegaRAID SAS 9361-8i",
+    "MegaRAID SAS 9361-4i"
+   ],
+   "match": [
+    "9361-8i",
+    "9361-4i"
+   ],
+   "drivers": [
+    "megaraid_sas"
+   ],
+   "url": "https://www.broadcom.com/support/download-search?pg=Storage+Adapters,+Controllers,+and+ICs&pf=RAID+Controller+Cards",
+   "firmware": {
+    "latest": "24.21.0-0159",
+    "confirmed": false,
+    "notes": {
+     "enu": "Firmware package of the MR 6.14 point release. Seen on a reseller or community page, not yet on the vendor's own: check the vendor's site before updating.",
+     "fre": "Paquet firmware de la mise à jour MR 6.14. Relevée sur une page de revendeur ou de communauté, pas encore chez le constructeur : vérifiez sur son site avant de mettre à jour."
+    }
+   }
+  },
+  {
+   "vendor": "Dell",
+   "chip": "SAS3108",
+   "branch": "PERC 9",
+   "boards": [],
+   "match": [
+    "perc h730",
+    "perc h830"
+   ],
+   "drivers": [
+    "megaraid_sas"
+   ],
+   "url": "https://www.dell.com/support/home/",
+   "firmware": {
+    "latest": "25.5.9.0001",
+    "confirmed": false,
+    "notes": {
+     "enu": "Dell PERC H730, H730P and H830 (package A17). Dell publishes it per server model: use the page of your server. Seen on a reseller or community page, not yet on the vendor's own: check the vendor's site before updating.",
+     "fre": "Dell PERC H730, H730P et H830 (paquet A17). Dell le publie par modèle de serveur : utilisez la page de votre serveur. Relevée sur une page de revendeur ou de communauté, pas encore chez le constructeur : vérifiez sur son site avant de mettre à jour."
+    }
+   }
+  },
+  {
+   "vendor": "HPE",
+   "chip": "PMC8205",
+   "branch": "Gen8",
+   "boards": [],
+   "match": [
+    "p420i"
+   ],
+   "drivers": [
+    "hpsa"
+   ],
+   "url": "https://support.hpe.com/connect/s/search?language=en_US#q=Smart%20Array%20P420i%20firmware",
+   "firmware": {
+    "latest": "8.32",
+    "confirmed": false,
+    "notes": {
+     "enu": "Last firmware of the Gen8 Smart Array; HPE re-issued it with letter revisions (8.32(B) to (E)) that report the same version. Seen on a reseller or community page, not yet on the vendor's own: check the vendor's site before updating.",
+     "fre": "Dernier firmware des Smart Array Gen8 ; HPE l'a republié en révisions lettrées (8.32(B) à (E)) qui affichent la même version. Relevée sur une page de revendeur ou de communauté, pas encore chez le constructeur : vérifiez sur son site avant de mettre à jour."
+    }
+   }
+  },
+  {
+   "vendor": "Microchip",
+   "chip": "PM8222",
+   "branch": "Smart x100",
+   "boards": [],
+   "match": [
+    "smartraid 31",
+    "smarthba 21",
+    "hba 1100",
+    "adaptec 31",
+    "adaptec 21",
+    "adaptec 11"
+   ],
+   "drivers": [
+    "smartpqi"
+   ],
+   "url": "https://www.microchip.com/en-us/products/storage/adaptec-smartraid-and-smarthba",
+   "firmware": {
+    "latest": "7.41",
+    "confirmed": false,
+    "notes": {
+     "enu": "Adaptec SmartRAID 3100, SmartHBA 2100 and HBA 1100. Since 6.52 a downgrade can be refused on cards with some flash chips. Seen on a reseller or community page, not yet on the vendor's own: check the vendor's site before updating.",
+     "fre": "Adaptec SmartRAID 3100, SmartHBA 2100 et HBA 1100. Depuis la 6.52, un retour arrière peut être refusé sur certaines puces flash. Relevée sur une page de revendeur ou de communauté, pas encore chez le constructeur : vérifiez sur son site avant de mettre à jour."
+    }
+   }
+  },
+  {
+   "vendor": "Areca",
+   "chip": "ROC 1883",
+   "branch": "ARC-1883",
+   "boards": [],
+   "match": [
+    "arc-1883"
+   ],
+   "exclude": [
+    "arc-1883p"
+   ],
+   "drivers": [
+    "arcmsr"
+   ],
+   "url": "https://areca.com.tw/products/sasadapters-1883.html",
+   "firmware": {
+    "latest": "1.75",
+    "confirmed": true,
+    "notes": {
+     "enu": "ARC-1883i, 1883x, 1883ix and 1883LP, 27 May 2026 (Areca's product page). The dual-path ARC-1883x has its own build.",
+     "fre": "ARC-1883i, 1883x, 1883ix et 1883LP, 27 mai 2026 (page produit d'Areca). L'ARC-1883x double chemin a sa propre version."
+    }
+   }
+  }
+ ]
+}

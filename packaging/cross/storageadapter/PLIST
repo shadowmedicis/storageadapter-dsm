@@ -1,0 +1,7 @@
+bin:bin/sta
+bin:ui/api.cgi
+rsc:ui/storageadapter.js
+rsc:ui/style.css
+rsc:ui/images
+rsc:ui/texts
+rsc:share/storageadapter

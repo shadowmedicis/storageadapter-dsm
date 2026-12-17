@@ -1,0 +1,40 @@
+{
+    "storageadapter.js": {
+        "SYNO.SDS.App.StorageAdapter.Instance": {
+            "type": "app",
+            "title": "Storage Adapter",
+            "appWindow": "SYNO.SDS.App.StorageAdapter.Instance",
+            "allUsers": false,
+            "allowMultiInstance": false,
+            "hidden": false,
+            "icon": "images/StorageAdapter_{0}.png",
+            "texts": "texts",
+            "preloadTexts": [
+                "notify:title",
+                "notify:tempWarn",
+                "notify:tempCrit",
+                "notify:link_errors",
+                "notify:sync_errors",
+                "notify:ctl_reset",
+                "notify:vd_degraded",
+                "notify:pd_failed",
+                "notify:pcie_reduced",
+                "notify:cache_protection",
+                "notify:mem_errors",
+                "notify:card_missing",
+                "notify:firmwareNewer",
+                "notify:test",
+                "notify:resolved_temperature",
+                "notify:resolved_link_errors",
+                "notify:resolved_sync_errors",
+                "notify:resolved_ctl_reset",
+                "notify:resolved_vd_degraded",
+                "notify:resolved_pd_failed",
+                "notify:resolved_pcie_reduced",
+                "notify:resolved_cache_protection",
+                "notify:resolved_mem_errors",
+                "notify:resolved_card_missing"
+            ]
+        }
+    }
+}

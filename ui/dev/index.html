@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Local harness: stands in for the DSM desktop so the interface can be worked on
+     without a NAS. tools/dev_server.py serves this page and bridges api.cgi.
+     URL options: ?lang=fre|enu  ?view=overview|ports|raid|alerts|firmware|settings  ?tab=rules|sources|root
+                  ?h=<height>  ?shrink=<height> ?bottom=1 ?wait=<ms>  ?install=1 (opens the storcli dialog)  ?nohelper=1 ?nostorcli=1 -->
+<html><head><meta charset="utf-8"><title>Storage Adapter — harness</title>
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  body { margin:0; background:#2d4a6b; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .fake-window { position:absolute; left:20px; top:20px; background:#fff; border-radius:8px; box-shadow:0 8px 30px rgba(10,20,40,.4); overflow:hidden; display:flex; flex-direction:column; }
+  .fake-title { height:44px; flex:none; display:flex; align-items:center; gap:10px; padding:0 16px; font-weight:600; border-bottom:1px solid #dfe5ec; }
+  .fake-title img { width:22px; height:22px; }
+  .fake-body { position:relative; flex:1; min-height:0; }
+</style></head>
+<body><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js"></script>
+<script>
+  window.STA_DEV_BASE = '/';
+  window.STA_DEV_BUILD = new URLSearchParams(location.search).get('build') || '';   // ?build=0.1.0-1: a page older than the package (reload banner)
+  window.SYNO = { namespace: function () {}, SDS: { App: {}, Session: { lang: new URLSearchParams(location.search).get('lang') || 'enu', SynoToken: '' } } };
+  window.confirm = function () { return true; };   // dialogs would block headless screenshots
+  window.STA_H = +new URLSearchParams(location.search).get('h') || 0;   // taller window for long screens
+  Vue.component('v-app-instance', { template: '<div><slot/></div>' });
+  Vue.component('v-app-window', { props: ['width', 'height'], data: function () { return { h: window.STA_H }; },
+    mounted: function () {   // ?wait=<ms>: the page keeps loading that long in real time, so a screenshot sees live values
+      var qw = +new URLSearchParams(location.search).get('wait');
+      if (qw) { var im = new Image(); im.src = '/dev/slow?ms=' + qw; im.style.display = 'none'; document.body.appendChild(im); }
+      // ?shrink=<height>: the DSM window is resized after start; ?bottom=1: scroll to the end
+      var q = new URLSearchParams(location.search), self = this;
+      if (+q.get('shrink')) setTimeout(function () { self.h = +q.get('shrink'); }, 1500);
+      if (q.get('bottom')) setTimeout(function () { var m = document.querySelector('.sta-main'); if (m) m.scrollTop = 1e6; }, 3500);
+      if (q.get('probe')) setTimeout(function () {   // ?probe=1: sizes written into the page, for --dump-dom
+        var r = document.querySelector('.sta-app'), m = document.querySelector('.sta-main'), b = document.querySelector('.fake-body');
+        var d = document.createElement('pre'); d.id = 'probe';
+        var vm = null; for (var n = r; n && !vm; n = n.parentElement) if (n.__vue__ && n.__vue__.$root && n.__vue__.$root.fit) vm = n.__vue__.$root; vm = vm || (r.__vue__ && r.__vue__.$root);
+        d.textContent = JSON.stringify({ io: vm && { ok: vm.io.ok, n: Object.keys(vm.io.devs).length, prev: !!vm.io.prev, hist: vm.io.hist, view: vm.view, bd: vm.boards.map(function (b) { return b.cards.map(function (c) { return (c.blockDevs || []).length; }); }) }, vm: !!vm, hasRo: !!(vm && vm.ro), tgt: vm && vm.roTarget ? vm.roTarget.className : null, ancH: vm && vm.ancH, ro: typeof ResizeObserver, srcs: [].map.call(document.scripts, function (x) { return x.src; }).join(" "), body: b.clientHeight, root: r.style.height, rootH: r.offsetHeight, main: m.clientHeight, mainScroll: m.scrollHeight, top: m.scrollTop });
+        document.body.appendChild(d);
+      }, 4500);
+    },
+    template: '<div class="fake-window" :style="{width: width+\'px\', height: ((h || +height)+44)+\'px\'}"><div class="fake-title"><img src="/dev/icon.svg">Storage Adapter</div><div class="fake-body"><slot/></div></div>' });
+</script>
+<script src="/src/storageadapter.js"></script>
+<script>
+  var vm = new SYNO.SDS.App.StorageAdapter.Instance().$mount('#app');
+  var p = new URLSearchParams(location.search);
+  if (p.get('view')) vm.view = p.get('view');
+  if (p.get('tab')) setTimeout(function () { vm.tab = p.get('tab'); }, 50);
+  if (p.get('card')) setTimeout(function () { vm.portCard = p.get('card'); }, 600);
+  // ?nohelper=1 / ?nostorcli=1: as on a NAS where root access is not enabled or storcli is absent
+  if (p.get('nohelper') || p.get('nostorcli')) vm.$watch('state', function (s) {
+    if (!s || !s.helper) return;
+    if (p.get('nohelper') && s.helper.ok !== false) vm.state = Object.assign({}, s, { helper: { ok: false, error: 'no_helper' } });
+    if (p.get('nostorcli') && s.helper.storcli && s.helper.storcli.path) { s.helper.storcli.path = ''; s.helper.storcli.candidates = []; delete s.helper.storcli.installedByApp; }
+  }, { immediate: true });
+  if (p.get('install')) setTimeout(function () { vm.openInstall(); vm.inst.accept = true; }, 600);
+</script></body></html>
