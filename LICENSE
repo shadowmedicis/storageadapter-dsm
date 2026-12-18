@@ -19,7 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Third-party code: engine/third_party/xz-embedded (XZ Embedded, 0BSD, see its COPYING).
-storcli is Broadcom's proprietary software: it is not part of this package; the application can
-download it from Broadcom at the administrator's request, under Broadcom's licence.

@@ -56,7 +56,9 @@ Stable packages have no diagnostic file and no detailed debug log; beta packages
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Storage Adapter is not affiliated with Synology, Broadcom, Dell, HPE,
+MIT, see [LICENSE](LICENSE). Third-party code: engine/third_party/xz-embedded (XZ Embedded, 0BSD, see its COPYING).
+storcli and the other vendor tools are proprietary: they are not part of the package; the application
+downloads them from the vendor at the administrator's request, under the vendor's licence. Storage Adapter is not affiliated with Synology, Broadcom, Dell, HPE,
 Microchip or Areca; their names and logos belong to them.
 
 Credits: Unraid-HBAviewer, megaraid-dashboard, smart-ui, sasutils, node-exporter
